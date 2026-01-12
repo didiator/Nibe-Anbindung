@@ -1,0 +1,47 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "~/.platformio/penv/bin/pio": true,
+        "/^~/\\.platformio/penv/bin/platformio run -s && python3 ota_upload\\.py 2>&1 \\| grep -E \"\\(SUCCESS\\|Upload successful\\|Flash:\\)\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^~/\\.platformio/penv/bin/platformio run -s && python3 ota_upload\\.py 2>&1 \\| tail -3$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^python3 ota_upload\\.py 2>&1 \\| tail -3$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^python3 ota_upload\\.py 2>&1 \\| tail -5$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^~/\\.platformio/penv/bin/platformio run -s && python3 ota_upload\\.py$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "timeout": true,
+        "/^python3 ota_upload\\.py && echo \"UPLOAD_OK\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^~/\\.platformio/penv/bin/pio run && python3 ota_upload\\.py$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^~/\\.platformio/penv/bin/platformio run && python3 ota_upload\\.py$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "mosquitto_pub": true,
+        "/^python3 ota_upload\\.py 2>&1 \\| tail -8$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^~/\\.platformio/penv/bin/platformio run 2>&1 \\| tail -10 && python3 ota_upload\\.py 2>&1 \\| tail -10$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

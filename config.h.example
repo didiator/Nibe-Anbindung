@@ -1,0 +1,42 @@
+# NIBE-Anbindung - Konfigurationsvorlage
+
+**⚠️ WICHTIG:** Kopiere diese Datei nach `src/config.h` und passe die Werte an deine Umgebung an.
+
+```bash
+cp config.h.example src/config.h
+# Dann src/config.h bearbeiten und anpassen!
+```
+
+## config.h Inhalt:
+
+```cpp
+// ========================================
+// NIBE-Anbindung - Lokale Konfiguration
+// ========================================
+// Diese Datei enthält sensible Daten (Passwörter, IPs)
+// und wird NICHT in Git committed (.gitignore)
+
+#ifndef CONFIG_H
+#define CONFIG_H
+
+// Netzwerk-Konfiguration
+byte mac[] = { 0xDE, 0xAD, 0xBE, 0xEF, 0xFE, 0xED };
+// Hinweis: MAC-Adresse kann so bleiben (default für ProDino)
+
+// MQTT Broker
+IPAddress mqttServer(192, 168, 1, 10);  // IP des MQTT Brokers - ANPASSEN!
+const int mqttPort = 1883;               // MQTT Port (Standard: 1883)
+const char* mqttUser = "your-mqtt-user"; // MQTT Username - ANPASSEN!
+const char* mqttPassword = "your-pass";  // MQTT Passwort - ANPASSEN!
+
+#endif
+```
+
+## Anpassungen:
+
+1. **mqttServer** - IP-Adresse deines MQTT Brokers
+2. **mqttUser** - MQTT Username (falls Authentifizierung aktiv)
+3. **mqttPassword** - MQTT Passwort
+
+**Hinweis:** Die Datei `src/config.h` wird durch `.gitignore` vom Git-Commit ausgeschlossen. 
+Das verhindert versehentliches Hochladen von Passwörtern!
